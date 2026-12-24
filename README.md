@@ -16,6 +16,8 @@ In a [preliminary comparison](https://joe-kell.github.io/assets/transfer-results
 
 ## [Tactile inspection and robotic sorting](https://github.com/constancefr/tactile_manipulation)
 
+[Technical overview](./tactile-vision.md)
+
 At the Imperial Robotics Summer School 2026, our team used a DIGIT tactile sensor and an OpenMANIPULATOR-X robot to inspect and sort keys by touch.
 
 ![A person hands a key to the robot. The gripper holds it for tactile inspection, then the arm places it on the left sorting pad.](tactile-sorting.gif)
