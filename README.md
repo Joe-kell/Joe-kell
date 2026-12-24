@@ -6,18 +6,15 @@ I'm a third-year PhD researcher at the **University of Edinburgh** working on co
 
 ## [Can a robot learn faster by reusing the right skills?](https://joe-kell.github.io/research.html)
 
-My initial research investigated the [robustness of pretrained robotic policies](https://joe-kell.github.io/research.html#projects-heading) under environmental perturbations and non-stationarity.I developed custom simulation environments in Isaac Laband evaluated OpenVLA and Octo under varying conditions. Observing these policies fail under changes to their sensory inputs motivated me to investigate how robotic foundation
-models could learn effectively from experience.
+[<ins>I first studied how environmental perturbations and non-stationarity affected OpenVLA and Octo in Isaac Lab.</ins>](https://joe-kell.github.io/research.html#projects-heading) When I saw policies fail after changes to their sensor inputs, I wanted to know how readily they could adapt through experience.
 
-While [rerunning continual RL baselines on LIBERO](https://github.com/Joe-kell/Project-VLACRL), I saw how much on-policy training it could take for a VLA model to reach high success rates. Some models struggled on tasks their starting checkpoints had never seen.
+When I [reran continual RL experiments on LIBERO](https://github.com/Joe-kell/Project-VLACRL), I measured how often OpenVLA-OFT could solve each task before RL. I then looked at how well the policy generalised to tasks held out of the RL training sequence.
 
-These experiments led me to investigate better starting points for new tasks. **I designed and built a pipeline for reusing low-rank adapters (LoRAs).** It trains and saves task-specific adapters, estimates how similar earlier tasks are to a new one, then combines selected adapters to initialise a new LoRA.
+The training time involved led me to explore whether a robot could learn a new skill more quickly by reusing earlier ones. I designed and built a pipeline that trains and stores task-specific LoRA adapters. It estimates how closely earlier tasks resemble a new one, then combines selected adapters to initialise a new LoRA.
 
-In a [preliminary comparison](https://joe-kell.github.io/assets/transfer-results.png), the first non-zero success rate appeared at step 25 with similarity-guided selection and step 50 with uniform sampling. The gap narrowed later in training. The LoRA pipeline is currently private.
+In a [preliminary comparison](https://joe-kell.github.io/assets/transfer-results.png), the first recorded non-zero success rate appeared at step 25 with similarity-guided selection and step 50 with uniform sampling. The gap narrowed later in training. The LoRA pipeline is currently private.
 
 ## [Tactile inspection and robotic sorting](https://github.com/constancefr/tactile_manipulation)
-
-[Technical overview](./tactile-vision.md)
 
 At the Imperial Robotics Summer School 2026, our team used a DIGIT tactile sensor and an OpenMANIPULATOR-X robot to inspect and sort keys by touch.
 
