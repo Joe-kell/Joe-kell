@@ -1,4 +1,3 @@
-
 # Joseph Kelliher
 
 I'm a third-year PhD researcher at the **University of Edinburgh** working on continual reinforcement learning and vision-language-action (VLA) models for robotic manipulation.
@@ -7,7 +6,9 @@ I'm a third-year PhD researcher at the **University of Edinburgh** working on co
 
 ## [Can a robot learn faster by reusing the right skills?](https://joe-kell.github.io/research.html)
 
-While [rerunning continual RL baselines on LIBERO](https://github.com/Joe-kell/Project-VLACRL), I saw how much on-policy training it could take for a VLA model to reach high success rates. Some models struggled on tasks their starting checkpoints had never seen. I had also seen VLA policies fail when I perturbed their sensor inputs.
+[I first studied how environmental perturbations and non-stationarity affect VLA performance.](https://github.com/Joe-kell/Open_VLA_Rl) Seeing policies fail when I perturbed their sensor inputs led me to ask how VLAs could learn from experience as conditions change.
+
+While [rerunning continual RL baselines on LIBERO](https://github.com/Joe-kell/Project-VLACRL), I saw how much on-policy training it could take for a VLA model to reach high success rates. Some models struggled on tasks their starting checkpoints had never seen.
 
 These experiments led me to investigate better starting points for new tasks. **I designed and built a pipeline for reusing low-rank adapters (LoRAs).** It trains and saves task-specific adapters, estimates how similar earlier tasks are to a new one, then combines selected adapters to initialise a new LoRA.
 
@@ -15,7 +16,11 @@ In a [preliminary comparison](https://joe-kell.github.io/assets/transfer-results
 
 ## [Tactile inspection and robotic sorting](https://github.com/constancefr/tactile_manipulation)
 
-At the Imperial Robotics Summer School 2026, our team used a DIGIT tactile sensor and an OpenMANIPULATOR-X robot to inspect and sort keys by touch. **I was responsible for the computer vision pipeline.** It processes tactile images to detect the edges of raised bands on a key. The team’s sorting system uses the edge count to classify the key.
+At the Imperial Robotics Summer School 2026, our team used a DIGIT tactile sensor and an OpenMANIPULATOR-X robot to inspect and sort keys by touch.
+
+![A person hands a key to the robot. The gripper holds it for tactile inspection, then the arm places it on the left sorting pad.](tactile-sorting.gif)
+
+**I was responsible for the computer vision pipeline.** It processes tactile images to detect the edges of raised bands on a key. The team’s sorting system uses the edge count to classify the key.
 
 [Team repository](https://github.com/constancefr/tactile_manipulation) · [OpenCV detector](https://github.com/constancefr/tactile_manipulation/blob/main/classification/detect_tactile_bands.py) · [Example input and output](https://github.com/constancefr/tactile_manipulation/tree/main/refactored_code/sorting_results/20260723_173715_605048_good)  
 **Best Project Presentation Prize** · Team award
