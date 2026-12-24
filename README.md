@@ -1,6 +1,6 @@
 # Joseph Kelliher
 
-I'm a third-year PhD researcher at the **University of Edinburgh** working on continual reinforcement learning and vision-language-action (VLA) models for robotic manipulation.
+I'm a PhD researcher at the **University of Edinburgh** working on continual reinforcement learning and vision-language-action (VLA) models for robotic manipulation.
 
 [Website](https://joe-kell.github.io/) · [Research](https://joe-kell.github.io/research.html) · [CV](https://joe-kell.github.io/assets/cv.pdf) · [Email](mailto:joeykelliher.professional@gmail.com)
 
@@ -8,9 +8,11 @@ I'm a third-year PhD researcher at the **University of Edinburgh** working on co
 
 [<ins>I first studied how environmental perturbations and non-stationarity affected OpenVLA and Octo in Isaac Lab.</ins>](https://joe-kell.github.io/research.html#projects-heading) When I saw policies fail after changes to their sensor inputs, I wanted to know how readily they could adapt through experience.
 
-When I [reran continual RL experiments on LIBERO](https://github.com/Joe-kell/Project-VLACRL), I measured how often OpenVLA-OFT could solve each task before RL. I then looked at how well the policy generalised to tasks held out of the RL training sequence.
+Subsequently, [I investigated how continual reinforcement learning for VLAs, specifically with OpenVLA-OFT](https://github.com/Joe-kell/Project-VLACRL) could address this. I was particularly interested in  te sample efficiency of on-policy RL sequential fine-tuning, and how performance saturated the base VLA had to be to enable successful RL.
 
-The training time involved led me to explore whether a robot could learn a new skill more quickly by reusing earlier ones. I designed and built a pipeline that trains and stores task-specific LoRA adapters. It estimates how closely earlier tasks resemble a new one, then combines selected adapters to initialise a new LoRA.
+This investigation highlighted that on-policy RL was effective in experiments when the base VLA had attained high performance on the training task already with supervised fine-tuning. Crucially, RL was prohibitively expensive when the base VLA had not seen the task before, even when these closely resembled previously encountered tasks. This indicated problems with reusing knowledge effectively. Consequently, these observations led me to explore whether task knowledge could be used more effectively to learn from experience.
+
+I designed and built a pipeline that trains and stores task-specific LoRA adapters. It estimates how closely earlier tasks resemble a new one, then combines selected adapters to initialise a new LoRA.
 
 In a [preliminary comparison](https://joe-kell.github.io/assets/transfer-results.png), the first recorded non-zero success rate appeared at step 25 with similarity-guided selection and step 50 with uniform sampling. The gap narrowed later in training. The LoRA pipeline is currently private.
 
