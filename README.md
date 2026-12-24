@@ -6,7 +6,8 @@ I'm a third-year PhD researcher at the **University of Edinburgh** working on co
 
 ## [Can a robot learn faster by reusing the right skills?](https://joe-kell.github.io/research.html)
 
-[I first studied how environmental perturbations and non-stationarity affect VLA performance.](https://github.com/Joe-kell/Open_VLA_Rl) Seeing policies fail when I perturbed their sensor inputs led me to ask how VLAs could learn from experience as conditions change.
+My initial research investigated the [robustness of pretrained robotic policies](https://joe-kell.github.io/research.html#projects-heading) under environmental perturbations and non-stationarity.I developed custom simulation environments in Isaac Laband evaluated OpenVLA and Octo under varying conditions. Observing these policies fail under changes to their sensory inputs motivated me to investigate how robotic foundation
+models could learn effectively from experience.
 
 While [rerunning continual RL baselines on LIBERO](https://github.com/Joe-kell/Project-VLACRL), I saw how much on-policy training it could take for a VLA model to reach high success rates. Some models struggled on tasks their starting checkpoints had never seen.
 
